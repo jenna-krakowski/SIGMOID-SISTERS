@@ -2,7 +2,7 @@
 
 **Q1.** Total expected annual loss differs across SOVI ratings (n = 3,221, epsilon-squared = 0.048, p = 3.00e-32), with median losses of $4,152,816 in Very Low and $8,356,645 in Very High.
 
-**Line 1 — Loss type.** Building loss follows total loss, population-equivalence dollars peak in Relatively High, and agricultural loss has a stronger rank association across ratings after division by agricultural value (epsilon-squared rises from 0.017 to 0.064).
+**Line 1 — Loss type.** Building loss follows total loss, population-equivalence dollars peak in Relatively High, and Very High counties have the highest agricultural zero-loss share (11.45% versus 0.79% in Very Low) as well as the highest median among counties with positive agricultural loss ($432,695).
 
 **Line 2 — Hazard × loss type.** Hurricane population equivalence has the strongest raw association among specific loss types (rho = +0.393), while tsunami building loss has the strongest exposure-normalized association among specific loss types in a much smaller cohort (n = 108, epsilon-squared = 0.209, rho = -0.456).
 
@@ -42,7 +42,7 @@ Normalization strengthens the SOVI pattern for total and building losses. For co
 
 ### Methods
 
-Checked log-loss distributions with Q–Q plots, Shapiro–Wilk and Fligner–Killeen. Compared ranks with Kruskal–Wallis, epsilon-squared, Holm-adjusted Wilcoxon and signed Cliff's delta, and checked robustness with Welch ANOVA and Holm-adjusted Welch pairs. Used Spearman for trend, a county bootstrap for the score correlation, and LOESS and nested natural spline models for shape. Adjusted hazard Kruskal–Wallis p-values with separate Benjamini–Hochberg families for headline, applicable-only and normalized grids (62, 62, 62 tests, respectively). The headline grid places structural inapplicability at zero for the all-county comparison. The applicable-only grid retains recorded zeros and omits structural missingness. Derived agricultural losses below one cent count as zero, with a one-dollar sensitivity check. Neither cutoff changes the exported RDS. Sparse-hazard analyses separate occurrence and positive magnitude. Regressions use log10 of positive raw loss, conventional and state-clustered SEs. Forest performance uses state-grouped cross-validation. DALEX importance and profiles describe the full-data fits.
+Checked log-loss distributions with Q–Q plots, Shapiro–Wilk and Fligner–Killeen. Compared ranks with Kruskal–Wallis, epsilon-squared, Holm-adjusted Wilcoxon and signed Cliff's delta, and checked robustness with Welch ANOVA and Holm-adjusted Welch pairs. Used Spearman for trend, a county bootstrap for the score correlation, and LOESS and nested natural spline models for shape. For agricultural dollars, reported the zero-loss share and used direct logs among positive-loss counties for shape, with rank results for both samples. Checked the agricultural ratio with direct positive-only logs and retained its original offset analysis because the shape conclusion agreed. Adjusted hazard Kruskal–Wallis p-values with separate Benjamini–Hochberg families for headline, applicable-only and normalized grids (62, 62, 62 tests, respectively). The headline grid places structural inapplicability at zero for the all-county comparison. The applicable-only grid retains recorded zeros and omits structural missingness. Derived agricultural losses below one cent count as zero, with a one-dollar sensitivity check. Neither cutoff changes the exported RDS. Sparse-hazard analyses separate occurrence and positive magnitude. Regressions use log10 of positive raw loss, conventional and state-clustered SEs. Forest performance uses state-grouped cross-validation. DALEX importance and profiles describe the full-data fits.
 
 ### Limitations and additional data
 
@@ -95,6 +95,7 @@ Paths are relative to the outputs folder. The preparation files come from the cl
 |tables/hazard_loss_top_five_raw_and_normalized.csv                  |Line 2, where does SOVI matter most                                               |
 |tables/loss_type_a_ratio_wilcoxon_holm_matrix.csv                   |Line 1                                                                            |
 |tables/loss_type_a_ratio_wilcoxon_pairs.csv                         |Line 1                                                                            |
+|tables/loss_type_agricultural_dollars_zero_share_by_rating.csv      |Line 1                                                                            |
 |tables/loss_type_b_ratio_wilcoxon_holm_matrix.csv                   |Line 1                                                                            |
 |tables/loss_type_b_ratio_wilcoxon_pairs.csv                         |Line 1                                                                            |
 |tables/loss_type_eal_vala_wilcoxon_holm_matrix.csv                  |Line 1                                                                            |
@@ -104,8 +105,10 @@ Paths are relative to the outputs folder. The preparation files come from the cl
 |tables/loss_type_eal_valpe_wilcoxon_holm_matrix.csv                 |Line 1                                                                            |
 |tables/loss_type_eal_valpe_wilcoxon_pairs.csv                       |Line 1                                                                            |
 |tables/loss_type_group_medians.csv                                  |Line 1                                                                            |
+|tables/loss_type_offset_log_shape_sensitivity.csv                   |Line 1                                                                            |
 |tables/loss_type_pe_per_capita_wilcoxon_holm_matrix.csv             |Line 1                                                                            |
 |tables/loss_type_pe_per_capita_wilcoxon_pairs.csv                   |Line 1                                                                            |
+|tables/loss_type_positive_agricultural_dollars_medians.csv          |Line 1                                                                            |
 |tables/loss_type_tests_and_effect_sizes.csv                         |Line 1                                                                            |
 |tables/model_target_selection.csv                                   |Where does SOVI matter most                                                       |
 |tables/q1_eal_valt_wilcoxon_holm_matrix.csv                         |Q1                                                                                |
